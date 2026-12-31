@@ -1,0 +1,6 @@
+// @ts-nocheck
+// Recovered React component from the deployed site. Identifiers are from the production bundle.
+export default function createMainLayout(deps) {
+  const { H, Nt, V, Xb, Yb, qb, tt, w } = deps;
+  return function Zb() { let { pathname: e } = tt(), { lang: t } = H(); return (0, w.useEffect)(() => { window.scrollTo({ top: 0, behavior: `smooth` }); let n = Xb[e]; n ||= e.startsWith(`/news/`) ? Xb[`/news`] : e.startsWith(`/magazine/`) ? Xb[`/magazine`] : e.startsWith(`/faculty/`) ? Xb[`/faculties`] : e.startsWith(`/research/`) ? { ar: `البحوث والدراسات | جامعة ربانيين العالمية - الفرع الرئيس`, en: `Research & Studies | Rabbanien International University - Main Branch` } : e.startsWith(`/guides/`) ? Xb[`/guides`] : Xb[`/`], document.title = t === `ar` ? n.ar : n.en; }, [e, t]), (0, V.jsxs)(`div`, { className: `flex flex-col min-h-screen`, children: [(0, V.jsx)(qb, {}), (0, V.jsx)(`main`, { className: `flex-1 page-enter`, children: (0, V.jsx)(Nt, {}) }), (0, V.jsx)(Yb, {})] }); };
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/jpeg" href="/images/favicon.jpg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="جامعة ربانيين العالمية — منصة أكاديمية متكاملة للقبول والتسجيل والدراسة" />
+    <meta name="theme-color" content="#135d6c" />
+<title>جامعة ربانيين العالمية | الفرع الرئيس</title><script>(function(){var o=window.open;window.open=function(u,t,f){var w=null;try{w=o.call(window,u,t,f)}catch(e){}if(!w&&u){window.location.href=u}return w}})();</script>
+<script>
+/* riu-fix: تصحيحات العرض */
+(function(){
+  var AR_TITLE='جامعة ربانيين العالمية | الفرع الرئيس';
+  var SOCIAL={
+    'M23.498 6.186':'https://youtube.com/@mahmoud80060',
+    'M23.953 4.57':'https://x.com/RabbanienU',
+    'M24 12.073':'https://www.facebook.com/share/18gPgv4oL8/'
+  };
+  var HIDE_ICONS=['M12 2.163','M20.447 20.452'];
+  function fixTitle(){
+    var t=document.title||'';
+    if(/Rabbaninen|^RIU\b/i.test(t) && t!==AR_TITLE){ document.title=AR_TITLE; }
+  }
+  function fixText(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n;
+    while((n=w.nextNode())){
+      if(n.nodeValue.indexOf('IIU Platform')>-1){ n.nodeValue=n.nodeValue.replace(/IIU Platform/g,'منصة جامعة ربانيين'); }
+    }
+  }
+  function fixFooter(){
+    var f=document.querySelector('footer'); if(!f) return;
+    f.querySelectorAll('a[href="#"]').forEach(function(a){
+      var p=a.querySelector('svg path'); if(!p) return;
+      var d=(p.getAttribute('d')||'');
+      for(var k in SOCIAL){ if(d.indexOf(k)===0){ a.setAttribute('href',SOCIAL[k]); a.setAttribute('target','_blank'); a.setAttribute('rel','noopener'); return; } }
+      for(var i=0;i<HIDE_ICONS.length;i++){ if(d.indexOf(HIDE_ICONS[i])===0){ a.style.display='none'; return; } }
+    });
+    f.querySelectorAll('a[href="/privacy"],a[href="/terms"]').forEach(function(a){ a.style.display='none'; });
+  }
+  var busy=false;
+  function run(){ if(busy) return; busy=true; requestAnimationFrame(function(){ try{fixTitle(); if(document.body){fixText(document.body); fixFooter();}}catch(e){} busy=false; }); }
+  new MutationObserver(run).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+  document.addEventListener('DOMContentLoaded',run);
+})();
+</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=Cinzel:wght@400..900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" crossorigin src="/src/runtime.js"></script>
+    <link rel="stylesheet" crossorigin href="/src/site.css">
+  </body>
+</html>

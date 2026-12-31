@@ -1,0 +1,6 @@
+// @ts-nocheck
+// Recovered React component from the deployed site. Identifiers are from the production bundle.
+export default function createFAQ(deps) {
+  const { Bx, Fx, H, V, bx, gu, w } = deps;
+  return function Vx() { let { t: e, lang: t } = H(), [n, r] = (0, w.useState)(null), [i, a] = (0, w.useState)(``), o = Fx.filter(e => { let n = t === `ar` ? e.question_ar : e.question_en; return !i || n.toLowerCase().includes(i.toLowerCase()); }); return (0, V.jsxs)(`div`, { children: [(0, V.jsx)(bx, { title: e(`faq.title`), subtitle: e(`faq.subtitle`) }), (0, V.jsx)(`section`, { className: `section`, children: (0, V.jsxs)(`div`, { className: `container-main max-w-2xl`, children: [(0, V.jsxs)(`div`, { className: `relative mb-8`, children: [(0, V.jsx)(gu, { className: `absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400` }), (0, V.jsx)(`input`, { className: `input ps-9`, placeholder: e(`faq.search`), value: i, onChange: e => a(e.target.value) })] }), (0, V.jsx)(`div`, { className: `space-y-3`, children: o.map(e => (0, V.jsx)(Bx, { faq: e, lang: t, isOpen: n === e.id, onToggle: () => r(n === e.id ? null : e.id) }, e.id)) })] }) })] }); };
+}
